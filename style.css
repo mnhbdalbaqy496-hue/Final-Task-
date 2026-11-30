@@ -1,0 +1,183 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --navy: #243b53;
+  --teal: #3c8d91;
+  --mint: #eaf4f2;
+  --cream: #fbfaf7;
+  --text: #34495e;
+  --muted: #718096;
+  --white: #ffffff;
+  --shadow: 0 12px 35px rgba(36, 59, 83, 0.09);
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: 'Cairo', Tahoma, Arial, sans-serif;
+  background: var(--cream);
+  color: var(--text);
+  line-height: 1.9;
+  transition: background-color .3s ease;
+}
+
+.hero {
+  color: var(--white);
+  background: linear-gradient(135deg, #243b53, #3c8d91);
+  padding: 22px max(6%, calc((100% - 1120px) / 2)) 76px;
+}
+
+.top-nav {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid rgba(255,255,255,.2);
+  padding-bottom: 15px;
+}
+
+.top-nav a, .brand {
+  color: white;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: .92rem;
+}
+
+.brand { margin-left: auto; }
+
+.top-nav a:hover { color: #d4f1e9; }
+
+.hero-content {
+  max-width: 760px;
+  margin: 62px auto 0;
+  text-align: center;
+}
+
+.eyebrow, .small-label, .section-kicker {
+  letter-spacing: .4px;
+  font-size: .85rem;
+  font-weight: 800;
+}
+
+.eyebrow { color: #c8eee5; }
+
+.hero h1 {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  line-height: 1.35;
+  margin: 12px 0;
+}
+
+.hero-lead {
+  max-width: 650px;
+  margin: 0 auto 25px;
+  color: #e5f2f1;
+  font-size: 1.08rem;
+}
+
+.btn {
+  border: 0;
+  border-radius: 10px;
+  padding: 11px 23px;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform .2s ease, opacity .2s ease;
+}
+
+.btn:hover { transform: translateY(-2px); opacity: .92; }
+.btn-light { background: white; color: var(--navy); }
+.btn-primary { background: var(--teal); color: white; }
+.welcome-message { min-height: 30px; color: #e2fff5; font-weight: 700; }
+
+.container { width: min(100% - 36px, 1000px); margin: -30px auto 55px; }
+
+.student-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  background: white;
+  border-radius: 18px;
+  padding: 24px 30px;
+  box-shadow: var(--shadow);
+  margin-bottom: 28px;
+}
+
+.student-card h2 { margin: 4px 0; color: var(--navy); font-size: 1.2rem; }
+.student-card p { margin: 0; color: var(--muted); }
+.small-label, .section-kicker { color: var(--teal); }
+.student-mark {
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  flex: 0 0 76px;
+  border-radius: 20px;
+  background: var(--mint);
+  color: var(--teal);
+  font-size: 1.45rem;
+  font-weight: 800;
+}
+
+.content-section, .interaction-panel, .references {
+  background: white;
+  border-radius: 18px;
+  padding: 28px 32px;
+  margin: 22px 0;
+  box-shadow: var(--shadow);
+}
+
+.content-section h2, .interaction-panel h2, .references h2 {
+  color: var(--navy);
+  font-size: 1.55rem;
+  margin: 5px 0 12px;
+}
+
+.content-section p { margin: 0; }
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 20px; }
+.info-card {
+  background: #f5faf9;
+  border: 1px solid #e4f0ee;
+  border-radius: 14px;
+  padding: 20px;
+}
+.card-icon { font-size: 1.8rem; }
+.info-card h3 { color: var(--teal); margin: 8px 0; }
+.info-card p { color: var(--muted); font-size: .94rem; }
+
+.use-list { margin: 10px 0 0; padding-right: 22px; }
+.use-list li { padding: 5px 0; }
+
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; margin-top: 14px; min-width: 520px; }
+th, td { padding: 13px 15px; text-align: right; border: 1px solid #e3eceb; }
+th { background: #eaf4f2; color: var(--navy); }
+tbody tr:nth-child(even) { background: #fafcfb; }
+
+.conclusion { border-right: 5px solid var(--teal); }
+.interaction-panel { text-align: center; background: #edf6f4; }
+.interaction-panel p { margin: 0 0 15px; }
+.references ol { margin-bottom: 0; overflow-wrap: anywhere; }
+.references li { padding: 4px 0; }
+
+footer {
+  text-align: center;
+  padding: 22px;
+  background: var(--navy);
+  color: white;
+  font-size: .9rem;
+}
+
+@media (max-width: 700px) {
+  .hero { padding: 18px 20px 65px; }
+  .top-nav { gap: 12px 18px; }
+  .brand { width: 100%; margin-left: 0; }
+  .hero-content { margin-top: 42px; }
+  .student-card { padding: 20px; }
+  .student-card h2 { font-size: 1rem; }
+  .content-section, .interaction-panel, .references { padding: 22px 19px; }
+  .cards { grid-template-columns: 1fr; }
+}
